@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {encodeGif} from '../assets/album-gif.mjs';
+test('valid GIF89a animated framing',()=>{const a=new Uint8Array(10*10*4).fill(255),b=new Uint8Array(10*10*4);const gif=encodeGif(10,10,[a,b]);assert.equal(Buffer.from(gif.slice(0,6)).toString(),'GIF89a');assert.equal(gif[gif.length-1],0x3b);assert.ok(Buffer.from(gif).includes(Buffer.from('NETSCAPE2.0')))});
+test('malformed input and bounds rejected',()=>{assert.throws(()=>encodeGif(481,10,[new Uint8Array(3)]));assert.throws(()=>encodeGif(10,10,[new Uint8Array(3)]));assert.throws(()=>encodeGif(1,1,[]));assert.throws(()=>encodeGif(1,1,Array(9).fill(new Uint8Array(4))))});
